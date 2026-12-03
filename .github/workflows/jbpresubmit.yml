@@ -58,7 +58,7 @@ jobs:
 
       - name: "Setup JDK 11"
         id: setup-java
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: "11"
 
@@ -70,7 +70,7 @@ jobs:
           echo "DIST_DIR=$HOME/dist" >> $GITHUB_ENV
 
       - name: "Checkout androidx repo"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
         with:
           ref: ${{ needs.setup.outputs.checkout_ref }}
           repository: ${{ needs.setup.outputs.checkout_repo }}
@@ -104,7 +104,7 @@ jobs:
           echo "::set-output name=files::$AFFECTED_FILES"
       - name: "warm up gradle"
         id: warm-up-gradle-cache
-        uses: gradle/gradle-command-action@v1
+        uses: gradle/gradle-build-action@v1.5.1
         env:
           JAVA_HOME: ${{ steps.setup-java.outputs.path }}
           JAVA_TOOLS_JAR: ${{ steps.setup-tools-jar.outputs.toolsJar }}
@@ -120,7 +120,7 @@ jobs:
           wrapper-directory: activity/gradle/wrapper
           distributions-cache-enabled: true
       - name: "ktlint"
-        uses: gradle/gradle-command-action@v1
+        uses: gradle/gradle-build-action@v1.5.1
         env:
           JAVA_HOME: ${{ steps.setup-java.outputs.path }}
         with:
@@ -138,7 +138,7 @@ jobs:
     steps:
       - name: "Setup JDK 11"
         id: setup-java
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: "11"
 
