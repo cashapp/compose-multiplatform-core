@@ -59,7 +59,7 @@ jobs:
           echo "DIST_DIR=$HOME/dist" >> $GITHUB_ENV
 
       - name: "Checkout androidx repo"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
 
       - name: "Get changed files in push or pull_request"
         id: changed-files
@@ -130,7 +130,7 @@ jobs:
       GRADLE_ENTERPRISE_ACCESS_KEY: ${{ secrets.GRADLE_ENTERPRISE_ACCESS_KEY }}
     steps:
       - name: "Checkout androidx repo"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
       - name: "Check if the project should be built"
         id: check-ci-config
         env:
@@ -140,7 +140,7 @@ jobs:
           RESULT=`.github/ci-control/should_run_project.py --project ${{ matrix.project }} --branch "$BRANCH_REF"`
           echo "::set-output name=enabled::$RESULT"
       - name: "Run build"
-        uses: ./.github/actions/build-single-project
+        uses: $/.github/actions/build-single-project
         if: ${{ steps.check-ci-config.outputs.enabled == 'true' }}
         with:
           project: ${{ matrix.project }}
@@ -155,14 +155,14 @@ jobs:
       - name: "Upload build artifacts"
         continue-on-error: true
         if: ${{ steps.check-ci-config.outputs.enabled == 'true' }}
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v2.3.1
         with:
           name: artifacts_${{ matrix.project }}
           path: ~/dist
       - name: "Upload daemon logs"
         continue-on-error: true
         if: failure()
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v2.3.1
         with:
           name: gradle-daemon-logs_${{ matrix.project }}
           path: ~/.gradle/daemon
