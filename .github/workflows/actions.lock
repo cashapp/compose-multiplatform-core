@@ -36,6 +36,9 @@ workflows:
         - 'ossf/scorecard-action@v1.0.4'
     '.github/workflows/update_prebuilts.yml':
         - 'actions/checkout@v2.8.0'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v2.8.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v2.8.0':
         ref: 'v2.8.0'
@@ -112,6 +115,11 @@ dependencies:
         commit: 'sha1-5f532563584d71fdef14ee64d17bafb34f751ce5'
         owner_id: 9919
         repo_id: 259445878
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'gradle/gradle-build-action@v1.5.1':
         ref: 'v1.5.1'
         commit: 'sha1-b3afdc78a7849557ab26e243ccf07548086da025'
