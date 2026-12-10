@@ -32,7 +32,7 @@ jobs:
       - name: Run UIKit tests
         run: ./gradlew :mpp:testUIKit --info
       - name: Generate report (Test Reporter)
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v1.9.1
         if: always()
         with:
           name: iOS Unit tests results
