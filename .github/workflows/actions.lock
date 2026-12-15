@@ -11,7 +11,7 @@ workflows:
     '.github/workflows/ios-pr.yml':
         - 'actions/checkout@v3.7.0'
         - 'actions/setup-java@v3.14.2'
-        - 'dorny/test-reporter@v1'
+        - 'dorny/test-reporter@v1.9.1'
     '.github/workflows/jbpresubmit.yml':
         - 'actions/checkout@v2.8.0'
         - 'actions/setup-java@v1.4.5'
@@ -20,11 +20,11 @@ workflows:
         - 'gradle/gradle-build-action@v1.5.1'
     '.github/workflows/presubmit.yml':
         - 'actions/checkout@v2.8.0'
-        - 'actions/setup-java@v1'
+        - 'actions/setup-java@v1.4.5'
         - 'actions/upload-artifact@v2.3.1'
         - 'androidx/changed-files-action@main'
         - 'androidx/check-pr-format-action@main'
-        - 'gradle/gradle-build-action@v2'
+        - 'gradle/gradle-build-action@v2.12.0'
     '.github/workflows/prune_artifacts.yml':
         - 'kolpav/purge-artifacts-action@v1'
     '.github/workflows/register_workflow_start.yml':
@@ -36,6 +36,9 @@ workflows:
         - 'ossf/scorecard-action@v1.0.4'
     '.github/workflows/update_prebuilts.yml':
         - 'actions/checkout@v2.8.0'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v2.8.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v2.8.0':
         ref: 'v2.8.0'
@@ -52,11 +55,6 @@ dependencies:
         commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/setup-java@v1':
-        ref: 'v1'
-        commit: 'sha1-0f62d2ad8407a414cddd4790bed06fd9ebda0f56'
-        owner_id: 44036562
-        repo_id: 196057608
     'actions/setup-java@v1.4.5':
         ref: 'v1.4.5'
         commit: 'sha1-0f62d2ad8407a414cddd4790bed06fd9ebda0f56'
@@ -102,9 +100,9 @@ dependencies:
         commit: 'sha1-49581a4a073d1fc14a4c2a6317a03c882047e227'
         owner_id: 6955922
         repo_id: 305510032
-    'dorny/test-reporter@v1':
-        ref: 'v1'
-        commit: 'sha1-3eeb9fc888e82e8be2fb356bbeec2750231672bc'
+    'dorny/test-reporter@v1.9.1':
+        ref: 'v1.9.1'
+        commit: 'sha1-31a54ee7ebcacc03a09ea97a7e5465a47b84aea5'
         owner_id: 1588572
         repo_id: 300422142
     'github/codeql-action@v1.0.26':
@@ -112,13 +110,18 @@ dependencies:
         commit: 'sha1-5f532563584d71fdef14ee64d17bafb34f751ce5'
         owner_id: 9919
         repo_id: 259445878
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'gradle/gradle-build-action@v1.5.1':
         ref: 'v1.5.1'
         commit: 'sha1-b3afdc78a7849557ab26e243ccf07548086da025'
         owner_id: 124156
         repo_id: 209881172
-    'gradle/gradle-build-action@v2':
-        ref: 'v2'
+    'gradle/gradle-build-action@v2.12.0':
+        ref: 'v2.12.0'
         commit: 'sha1-a8f75513eafdebd8141bd1cd4e30fcd194af8dfa'
         owner_id: 124156
         repo_id: 209881172
