@@ -20,10 +20,12 @@ workflows:
         - 'gradle/gradle-build-action@v1.5.1'
     '.github/workflows/presubmit.yml':
         - 'actions/checkout@v2.8.0'
+        - 'actions/setup-java@0f62d2ad8407a414cddd4790bed06fd9ebda0f56'
         - 'actions/setup-java@v1.4.5'
         - 'actions/upload-artifact@v2.3.1'
         - 'androidx/changed-files-action@main'
         - 'androidx/check-pr-format-action@main'
+        - 'gradle/gradle-build-action@a8f75513eafdebd8141bd1cd4e30fcd194af8dfa'
         - 'gradle/gradle-build-action@v2.12.0'
     '.github/workflows/prune_artifacts.yml':
         - 'kolpav/purge-artifacts-action@v1'
@@ -55,6 +57,11 @@ dependencies:
         commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/setup-java@0f62d2ad8407a414cddd4790bed06fd9ebda0f56':
+        ref: 'v1.4.5'
+        commit: 'sha1-0f62d2ad8407a414cddd4790bed06fd9ebda0f56'
+        owner_id: 44036562
+        repo_id: 196057608
     'actions/setup-java@v1.4.5':
         ref: 'v1.4.5'
         commit: 'sha1-0f62d2ad8407a414cddd4790bed06fd9ebda0f56'
@@ -115,6 +122,11 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
+    'gradle/gradle-build-action@a8f75513eafdebd8141bd1cd4e30fcd194af8dfa':
+        ref: 'v2.12.0'
+        commit: 'sha1-a8f75513eafdebd8141bd1cd4e30fcd194af8dfa'
+        owner_id: 124156
+        repo_id: 209881172
     'gradle/gradle-build-action@v1.5.1':
         ref: 'v1.5.1'
         commit: 'sha1-b3afdc78a7849557ab26e243ccf07548086da025'
